@@ -14,12 +14,12 @@
         }
         body {
             background: radial-gradient(circle at 10% 30%, #0a0f1e, #03050b);
-            font-family: system-ui, 'Poppins', sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 16px;
             position: relative;
             overflow-x: hidden;
         }
@@ -27,7 +27,7 @@
             position: fixed;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle at 70% 20%, rgba(0, 180, 255, 0.35), transparent 70%);
+            background: radial-gradient(circle at 70% 20%, rgba(0, 180, 255, 0.2), transparent 70%);
             pointer-events: none;
             z-index: 0;
         }
@@ -47,34 +47,36 @@
             border-radius: 50%;
             pointer-events: none;
             animation: fall linear forwards;
+            opacity: 0.6;
         }
         .snowflake {
-            background: rgba(255, 255, 255, 0.9);
-            box-shadow: 0 0 12px cyan, 0 0 6px white;
-            width: 8px;
-            height: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 8px cyan;
+            width: 6px;
+            height: 6px;
         }
         .spark {
             background: radial-gradient(circle, #ffdd77, #ffaa33);
-            box-shadow: 0 0 20px gold, 0 0 8px orange;
+            box-shadow: 0 0 8px gold;
+            width: 5px;
+            height: 5px;
         }
         @keyframes fall {
-            to { transform: translateY(100vh) rotate(360deg); opacity: 0.2; }
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
         }
         .bird {
             position: fixed;
-            font-size: 34px;
+            font-size: 28px;
             font-weight: bold;
-            text-shadow: 0 0 6px white;
+            text-shadow: 0 0 4px white;
             pointer-events: none;
             z-index: 10000;
-            animation: fly 1.5s ease-out forwards;
-            filter: drop-shadow(0 0 6px white);
-            will-change: transform, opacity;
+            animation: fly 1.4s ease-out forwards;
+            filter: drop-shadow(0 0 4px white);
         }
         @keyframes fly {
             0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
-            100% { transform: translate(var(--tx, 150px), var(--ty, -180px)) scale(1.1); opacity: 0; }
+            100% { transform: translate(var(--tx, 120px), var(--ty, -150px)) scale(1); opacity: 0; }
         }
         .flash {
             position: fixed;
@@ -86,71 +88,70 @@
             pointer-events: none;
             z-index: 9999;
             opacity: 0;
-            transition: opacity 0.15s linear;
+            transition: opacity 0.1s linear;
         }
-        .flash.active { opacity: 0.7; transition: opacity 0.15s linear; }
+        .flash.active { opacity: 0.6; }
         .card {
-            background: rgba(20, 30, 45, 0.75);
-            backdrop-filter: blur(14px);
-            border-radius: 64px;
-            border: 1px solid rgba(0, 255, 255, 0.6);
-            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(0, 255, 255, 0.2), 0 0 25px rgba(0, 180, 255, 0.4);
+            background: rgba(20, 30, 45, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5);
             width: 100%;
-            max-width: 620px;
-            padding: 36px 28px 48px;
+            max-width: 560px;
+            padding: 28px 20px 36px;
             position: relative;
             z-index: 10;
         }
         .lock-icon {
-            font-size: 64px;
+            font-size: 56px;
             text-align: center;
-            filter: drop-shadow(0 0 12px #00a6ff);
+            filter: drop-shadow(0 0 10px #00a6ff);
             animation: pulseGlow 2s infinite;
         }
         @keyframes pulseGlow {
-            0% { text-shadow: 0 0 0 #00aaff; }
-            50% { text-shadow: 0 0 15px #00aaff; }
-            100% { text-shadow: 0 0 0 #00aaff; }
+            0%,100% { text-shadow: 0 0 0 #00aaff; }
+            50% { text-shadow: 0 0 12px #00aaff; }
         }
         h2 {
             text-align: center;
-            font-size: 2.2rem;
+            font-size: 1.8rem;
             font-weight: bold;
             background: linear-gradient(135deg, #E0F2FE, #7DD3FC, #38BDF8);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
-            margin: 16px 0 8px;
-            letter-spacing: 2px;
+            margin: 12px 0 6px;
+            letter-spacing: 1px;
         }
         .sub {
             text-align: center;
             animation: rainbow 1.5s infinite linear;
             font-weight: bold;
-            font-size: 0.85rem;
-            letter-spacing: 2px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
             background: #11182780;
             backdrop-filter: blur(4px);
             display: inline-block;
-            padding: 6px 20px;
-            border-radius: 40px;
-            margin-bottom: 28px;
+            width: auto;
+            padding: 5px 16px;
+            border-radius: 30px;
+            margin-bottom: 24px;
         }
         .input-group {
             background: #0f172a;
-            border-radius: 100px;
+            border-radius: 80px;
             display: flex;
             gap: 8px;
             align-items: center;
-            padding: 6px 6px 6px 24px;
+            padding: 4px 4px 4px 20px;
             border: 1px solid #2d3a5e;
-            transition: none;
         }
         input {
             flex: 1;
             background: transparent;
             border: none;
-            padding: 14px 0;
+            padding: 12px 0;
             font-size: 1rem;
             color: white;
             outline: none;
@@ -158,43 +159,42 @@
         button {
             background: linear-gradient(95deg, #1e6bdf, #0f3f8a);
             border: none;
-            padding: 10px 28px;
+            padding: 8px 22px;
             border-radius: 60px;
             font-weight: bold;
             color: white;
             cursor: pointer;
-            transition: transform 0.08s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-            box-shadow: 0 4px 12px rgba(37,99,235,0.5);
+            transition: transform 0.05s;
+            box-shadow: 0 2px 8px rgba(37,99,235,0.4);
         }
         button:active { transform: scale(0.96); }
         .error {
             background: #2d1a1acc;
-            backdrop-filter: blur(4px);
             color: #f97316;
-            padding: 12px;
-            border-radius: 60px;
+            padding: 10px;
+            border-radius: 50px;
             text-align: center;
-            font-size: 0.75rem;
-            margin-top: 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
             display: none;
             border: 1px solid #f97316;
         }
         .loader {
-            width: 46px;
-            height: 46px;
+            width: 38px;
+            height: 38px;
             border: 3px solid #1e293b;
             border-top: 3px solid #3b82f6;
             border-radius: 50%;
-            margin: 30px auto;
+            margin: 20px auto;
             animation: spin 0.8s linear infinite;
             display: none;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
         .result {
-            margin-top: 28px;
+            margin-top: 24px;
             opacity: 0;
             transform: scale(0.96);
-            transition: opacity 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            transition: opacity 0.2s ease, transform 0.22s ease;
             pointer-events: none;
         }
         .result.show {
@@ -204,7 +204,7 @@
         }
         .platform-card {
             background: #1e293b;
-            border-radius: 32px;
+            border-radius: 28px;
             overflow: hidden;
             border: 1px solid #38bdf8;
         }
@@ -212,47 +212,47 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            padding: 20px;
+            gap: 10px;
+            padding: 16px;
             background: #0f172a;
         }
-        .platform-header .emoji { font-size: 32px; }
+        .platform-header .emoji { font-size: 28px; }
         .platform-header .name {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             animation: rainbow 1.5s infinite linear;
             font-weight: bold;
         }
         .platform-content {
-            padding: 0 20px;
+            padding: 0 16px;
             max-height: 0;
             overflow: hidden;
             background: #0a0f1c;
-            transition: max-height 1s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             will-change: max-height;
         }
         .platform-content.show {
-            max-height: 600px;
-            padding: 20px;
+            max-height: 450px;
+            padding: 16px;
         }
         .config-wrapper {
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             border: 1px solid #2d3a5e;
-            border-radius: 20px;
+            border-radius: 18px;
             background: #0a0f1c;
             overflow: hidden;
         }
         .config-text {
-            padding: 14px;
+            padding: 12px;
             font-family: monospace;
-            font-size: 12px;
+            font-size: 11px;
             color: #b9f9f5;
             white-space: pre-wrap;
             word-break: break-all;
-            max-height: 80px;
+            max-height: 70px;
             overflow: hidden;
             opacity: 0;
-            transform: translateY(5px);
-            transition: opacity 0.25s ease, transform 0.3s ease;
+            transform: translateY(3px);
+            transition: opacity 0.18s ease, transform 0.2s ease;
         }
         .config-text.revealed {
             opacity: 1;
@@ -261,49 +261,48 @@
         .copy-btn {
             background: linear-gradient(95deg, #10b981, #047857);
             width: 100%;
-            padding: 12px;
-            border-radius: 60px;
+            padding: 10px;
+            border-radius: 50px;
             font-weight: bold;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             cursor: pointer;
-            transition: transform 0.06s linear;
+            transition: transform 0.05s;
+            font-size: 0.85rem;
         }
         .copy-btn:active { transform: scale(0.97); }
         .footer {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             text-align: center;
-            margin-top: 32px;
+            margin-top: 28px;
             color: #6c7a91;
         }
         @keyframes rainbow {
             0% { color: red; text-shadow: 0 0 2px red; }
-            14% { color: orange; text-shadow: 0 0 2px orange; }
-            28% { color: yellow; text-shadow: 0 0 2px yellow; }
-            42% { color: green; text-shadow: 0 0 2px green; }
-            57% { color: cyan; text-shadow: 0 0 2px cyan; }
-            71% { color: blue; text-shadow: 0 0 2px blue; }
-            85% { color: violet; text-shadow: 0 0 2px violet; }
-            100% { color: red; text-shadow: 0 0 2px red; }
+            20% { color: orange; text-shadow: 0 0 2px orange; }
+            40% { color: yellow; text-shadow: 0 0 2px yellow; }
+            60% { color: green; text-shadow: 0 0 2px green; }
+            80% { color: blue; text-shadow: 0 0 2px blue; }
+            100% { color: violet; text-shadow: 0 0 2px violet; }
         }
         .device-message {
             text-align: center;
-            padding: 24px;
+            padding: 20px;
             color: #f97316;
             background: #1e293b;
-            border-radius: 32px;
+            border-radius: 28px;
             border: 1px solid #f97316;
             font-weight: bold;
         }
         @media (max-width: 520px) {
-            .card { padding: 32px 18px 40px; }
-            h2 { font-size: 1.8rem; }
-            .platform-header .name { font-size: 1.1rem; }
-            .config-text { max-height: 70px; }
-            .sub { font-size: 0.7rem; }
-            .platform-content.show { max-height: 550px; }
+            .card { padding: 24px 16px 32px; }
+            h2 { font-size: 1.5rem; margin: 8px 0 4px; }
+            .platform-header .name { font-size: 1rem; }
+            .config-text { max-height: 60px; font-size: 10px; }
+            .platform-content.show { max-height: 400px; }
+            .bird { font-size: 24px; }
         }
     </style>
 </head>
@@ -330,11 +329,11 @@
 
 <script>
     const PASSWORD = "4glau";
-    const CONFIG_DATA = `vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encryption=none&host=t.tv360.vn&headerType=http&fp=chrome&type=tcp#%F0%9F%87%BB%F0%9F%87%B3Sever%20Nh%C3%A0%20L%C3%A0m%20Wifi
-trojan://a54ff16b-4358-4434-924b-58bc8e71821f@14.225.164.112:443?security=tls&insecure=1&headerType=none&type=tcp&allowInsecure=1&sni=t.tv360.vn#%F0%9F%87%BB%F0%9F%87%B3Sever%20M%E1%BA%A1nh%20Nh%E1%BA%A5t
-vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=none&encryption=none&host=t.tv360.vn&headerType=http&fp=chrome&type=tcp#%F0%9F%87%A7%F0%9F%87%B9%F0%9F%92%A0GAMING%F0%9F%92%A5
-vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=none&encryption=none&host=t.tv360.vn&headerType=http&type=tcp#%F0%9F%87%A7%F0%9F%87%B9SEVER%20GAME%F0%9F%8E%B4%F0%9F%8E%AE
-vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encryption=none&host=t.tv360.vn&headerType=http&type=tcp#%F0%9F%87%BB%F0%9F%87%B3Sever%20Nh%C3%A0%20L%C3%A0m%20Wifi`;
+    const CONFIG_DATA = `vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encryption=none&host=t.tv360.vn&headerType=http&fp=chrome&type=tcp#Sever%20Nh%C3%A0%20L%C3%A0m%20Wifi
+trojan://a54ff16b-4358-4434-924b-58bc8e71821f@14.225.164.112:443?security=tls&insecure=1&headerType=none&type=tcp&allowInsecure=1&sni=t.tv360.vn#Sever%20M%E1%BA%A1nh%20Nh%E1%BA%A5t
+vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=none&encryption=none&host=t.tv360.vn&headerType=http&fp=chrome&type=tcp#GAMING
+vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=none&encryption=none&host=t.tv360.vn&headerType=http&type=tcp#SEVER%20GAME
+vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encryption=none&host=t.tv360.vn&headerType=http&type=tcp#Sever%20Nh%C3%A0%20L%C3%A0m%20Wifi`;
 
     const passInput = document.getElementById('passInput');
     const unlockBtn = document.getElementById('unlockBtn');
@@ -349,7 +348,7 @@ vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encrypt
     function flashScreen() {
         let flash = document.getElementById('flashOverlay');
         flash.classList.add('active');
-        setTimeout(() => flash.classList.remove('active'), 150);
+        setTimeout(() => flash.classList.remove('active'), 100);
     }
 
     function createBird() {
@@ -357,13 +356,13 @@ vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encrypt
         bird.className = 'bird';
         bird.innerHTML = '🕊️';
         bird.style.left = Math.random() * (window.innerWidth - 60) + 20 + 'px';
-        bird.style.top = Math.random() * (window.innerHeight - 100) + 30 + 'px';
-        const tx = (Math.random() - 0.5) * 280;
-        const ty = -Math.random() * 200 - 40;
+        bird.style.top = Math.random() * (window.innerHeight - 80) + 20 + 'px';
+        const tx = (Math.random() - 0.5) * 240;
+        const ty = -Math.random() * 150 - 30;
         bird.style.setProperty('--tx', tx + 'px');
         bird.style.setProperty('--ty', ty + 'px');
         document.body.appendChild(bird);
-        setTimeout(() => bird.remove(), 1500);
+        setTimeout(() => bird.remove(), 1300);
     }
 
     function buildContent(platform, name, emoji) {
@@ -390,8 +389,8 @@ vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encrypt
 
         setTimeout(() => {
             contentDiv.classList.add('show');
-            setTimeout(() => txtDiv.classList.add('revealed'), 80);
-        }, 30);
+            setTimeout(() => txtDiv.classList.add('revealed'), 50);
+        }, 20);
 
         copyBtn.addEventListener('click', async () => {
             const txt = txtDiv.innerText;
@@ -399,9 +398,9 @@ vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encrypt
             try {
                 await navigator.clipboard.writeText(txt);
                 flashScreen();
-                for (let i = 0; i < 36; i++) setTimeout(() => createBird(), i * 30);
+                for (let i = 0; i < 18; i++) setTimeout(() => createBird(), i * 35);
                 copyBtn.innerText = '✅ Đã copy!';
-                setTimeout(() => copyBtn.innerText = '📋 Sao chép nội dung', 1200);
+                setTimeout(() => copyBtn.innerText = '📋 Sao chép nội dung', 1000);
             } catch {
                 let ta = document.createElement('textarea');
                 ta.value = txt;
@@ -410,9 +409,9 @@ vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encrypt
                 document.execCommand('copy');
                 document.body.removeChild(ta);
                 flashScreen();
-                for (let i = 0; i < 36; i++) setTimeout(() => createBird(), i * 30);
+                for (let i = 0; i < 18; i++) setTimeout(() => createBird(), i * 35);
                 copyBtn.innerText = '✅ Đã copy!';
-                setTimeout(() => copyBtn.innerText = '📋 Sao chép nội dung', 1200);
+                setTimeout(() => copyBtn.innerText = '📋 Sao chép nội dung', 1000);
             }
         });
     }
@@ -441,35 +440,36 @@ vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encrypt
             else resultPanel.innerHTML = buildContent('ios', 'iOS', '📱');
             attachEvents();
             resultPanel.classList.add('show');
-        }, 800);
+        }, 700);
     }
 
     unlockBtn.addEventListener('click', unlock);
     passInput.addEventListener('keypress', e => { if (e.key === 'Enter') unlock(); });
 
-    function createFalling(p, t) {
-        let d = document.createElement('div');
-        d.className = t === 'snow' ? 'snowflake' : 'spark';
-        let sz = Math.random() * (t === 'snow' ? 12 : 8) + (t === 'snow' ? 6 : 5);
-        d.style.width = sz + 'px';
-        d.style.height = sz + 'px';
-        if (t === 'snow') {
-            d.style.background = `rgba(255,255,255,${Math.random()*0.6+0.4})`;
-        } else {
-            let c = ['#ffaa33','#ff55dd','#55ffaa','#ff6666','#66ffcc'][Math.floor(Math.random()*5)];
-            d.style.background = `radial-gradient(circle, ${c}, #ffaa33)`;
-        }
-        d.style.left = Math.random()*100+'%';
-        d.style.animationDuration = Math.random()*5+3+'s';
-        d.style.animationDelay = Math.random()*2+'s';
-        p.appendChild(d);
-        setTimeout(() => d.remove(), 6000);
+    let fallingInterval;
+    function startFalling() {
+        if (fallingInterval) clearInterval(fallingInterval);
+        fallingInterval = setInterval(() => {
+            let z = document.getElementById('effectZone');
+            if (!z) return;
+            let d = document.createElement('div');
+            let isSnow = Math.random() > 0.6;
+            d.className = isSnow ? 'snowflake' : 'spark';
+            let sz = isSnow ? Math.random() * 8 + 5 : Math.random() * 6 + 4;
+            d.style.width = sz + 'px';
+            d.style.height = sz + 'px';
+            if (!isSnow) {
+                let c = ['#ffaa33','#ff55dd','#55ffaa','#ff6666','#66ffcc'][Math.floor(Math.random()*5)];
+                d.style.background = `radial-gradient(circle, ${c}, #ffaa33)`;
+            }
+            d.style.left = Math.random() * 100 + '%';
+            d.style.animationDuration = Math.random() * 4 + 2.5 + 's';
+            d.style.animationDelay = Math.random() * 1 + 's';
+            z.appendChild(d);
+            setTimeout(() => d.remove(), 5500);
+        }, 200);
     }
-
-    setInterval(() => {
-        let z = document.getElementById('effectZone');
-        if (z) { createFalling(z, 'snow'); createFalling(z, 'spark'); }
-    }, 140);
+    startFalling();
 </script>
 </body>
 </html>
