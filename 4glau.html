@@ -156,7 +156,7 @@
             color: white;
             outline: none;
         }
-        button {
+        .btn {
             background: linear-gradient(95deg, #1e6bdf, #0f3f8a);
             border: none;
             padding: 8px 22px;
@@ -167,7 +167,7 @@
             transition: transform 0.05s;
             box-shadow: 0 2px 8px rgba(37,99,235,0.4);
         }
-        button:active { transform: scale(0.96); }
+        .btn:active { transform: scale(0.96); }
         .error {
             background: #2d1a1acc;
             color: #f97316;
@@ -228,7 +228,6 @@
             overflow: hidden;
             background: #0a0f1c;
             transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-            will-change: max-height;
         }
         .platform-content.show {
             max-height: 450px;
@@ -318,7 +317,7 @@
 
     <div class="input-group">
         <input type="password" id="passInput" placeholder="mật khẩu">
-        <button id="unlockBtn">Mở khóa</button>
+        <button id="unlockBtn" class="btn">Mở khóa</button>
     </div>
     <div id="errorMsg" class="error">❌ Sai mật khẩu, thử lại.</div>
     <div id="spinner" class="loader"></div>
@@ -329,11 +328,11 @@
 
 <script>
     const PASSWORD = "4glau";
-    const CONFIG_DATA = `vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encryption=none&host=t.tv360.vn&headerType=http&fp=chrome&type=tcp#Sever%20Nh%C3%A0%20L%C3%A0m%20Wifi
-trojan://a54ff16b-4358-4434-924b-58bc8e71821f@14.225.164.112:443?security=tls&insecure=1&headerType=none&type=tcp&allowInsecure=1&sni=t.tv360.vn#Sever%20M%E1%BA%A1nh%20Nh%E1%BA%A5t
-vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=none&encryption=none&host=t.tv360.vn&headerType=http&fp=chrome&type=tcp#GAMING
-vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=none&encryption=none&host=t.tv360.vn&headerType=http&type=tcp#SEVER%20GAME
-vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encryption=none&host=t.tv360.vn&headerType=http&type=tcp#Sever%20Nh%C3%A0%20L%C3%A0m%20Wifi`;
+    const CONFIG_DATA = `vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encryption=none&host=t.tv360.vn&headerType=http&fp=chrome&type=tcp#%F0%9F%87%BB%F0%9F%87%B3Sever%20Nh%C3%A0%20L%C3%A0m%20Wifi
+trojan://a54ff16b-4358-4434-924b-58bc8e71821f@14.225.164.112:443?security=tls&insecure=1&headerType=none&type=tcp&allowInsecure=1&sni=t.tv360.vn#%F0%9F%87%BB%F0%9F%87%B3Sever%20M%E1%BA%A1nh%20Nh%E1%BA%A5t
+vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=none&encryption=none&host=t.tv360.vn&headerType=http&fp=chrome&type=tcp#%F0%9F%87%A7%F0%9F%87%B9%F0%9F%92%A0GAMING%F0%9F%92%A5
+vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=none&encryption=none&host=t.tv360.vn&headerType=http&type=tcp#%F0%9F%87%A7%F0%9F%87%B9SEVER%20GAME%F0%9F%8E%B4%F0%9F%8E%AE
+vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encryption=none&host=t.tv360.vn&headerType=http&type=tcp#%F0%9F%87%BB%F0%9F%87%B3Sever%20Nh%C3%A0%20L%C3%A0m%20Wifi`;
 
     const passInput = document.getElementById('passInput');
     const unlockBtn = document.getElementById('unlockBtn');
@@ -365,7 +364,7 @@ vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encrypt
         setTimeout(() => bird.remove(), 1300);
     }
 
-    function buildContent(platform, name, emoji) {
+    function buildPlatformContent(platform, name, emoji) {
         return `
             <div class="platform-card">
                 <div class="platform-header">
@@ -387,10 +386,11 @@ vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encrypt
         const txtDiv = document.getElementById('confText');
         const copyBtn = document.querySelector('.copy-btn');
 
+        // Tự động mở nội dung khi vừa hiển thị
         setTimeout(() => {
             contentDiv.classList.add('show');
             setTimeout(() => txtDiv.classList.add('revealed'), 50);
-        }, 20);
+        }, 30);
 
         copyBtn.addEventListener('click', async () => {
             const txt = txtDiv.innerText;
@@ -430,14 +430,13 @@ vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encrypt
 
         setTimeout(() => {
             spinner.style.display = 'none';
-            resultPanel.innerHTML = '';
             if (!isValidMobile) {
                 resultPanel.innerHTML = '<div class="device-message">⚠️ Vui lòng dùng Android hoặc iOS</div>';
                 resultPanel.classList.add('show');
                 return;
             }
-            if (isAndroid) resultPanel.innerHTML = buildContent('android', 'Android', '🤖');
-            else resultPanel.innerHTML = buildContent('ios', 'iOS', '📱');
+            if (isAndroid) resultPanel.innerHTML = buildPlatformContent('android', 'Android', '🤖');
+            else resultPanel.innerHTML = buildPlatformContent('ios', 'iOS', '📱');
             attachEvents();
             resultPanel.classList.add('show');
         }, 700);
