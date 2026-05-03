@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>4G VÔ HẠN DATA · Config</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: radial-gradient(circle at 10% 30%, #0a0f1e, #03050b);
+            font-family: system-ui, 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .glow-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 20%, rgba(0, 180, 255, 0.35), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .effect-zone {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+        .snowflake, .spark {
+            position: absolute;
+            top: -20px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        .snowflake {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 12px cyan, 0 0 6px white;
+            width: 8px;
+            height: 8px;
+        }
+        .spark {
+            background: radial-gradient(circle, #ffdd77, #ffaa33);
+            box-shadow: 0 0 20px gold, 0 0 8px orange;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0.2; }
+        }
+        .bird {
+            position: fixed;
+            font-size: 34px;
+            font-weight: bold;
+            text-shadow: 0 0 6px white;
+            pointer-events: none;
+            z-index: 10000;
+            animation: fly 1.5s ease-out forwards;
+            filter: drop-shadow(0 0 6px white);
+            will-change: transform, opacity;
+        }
+        @keyframes fly {
+            0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+            100% { transform: translate(var(--tx, 150px), var(--ty, -180px)) scale(1.1); opacity: 0; }
+        }
+        .flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #e0f7ff;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.15s linear;
+        }
+        .flash.active { opacity: 0.7; transition: opacity 0.15s linear; }
+        .card {
+            background: rgba(20, 30, 45, 0.75);
+            backdrop-filter: blur(14px);
+            border-radius: 64px;
+            border: 1px solid rgba(0, 255, 255, 0.6);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(0, 255, 255, 0.2), 0 0 25px rgba(0, 180, 255, 0.4);
+            width: 100%;
+            max-width: 620px;
+            padding: 36px 28px 48px;
+            position: relative;
+            z-index: 10;
+        }
+        .lock-icon {
+            font-size: 64px;
+            text-align: center;
+            filter: drop-shadow(0 0 12px #00a6ff);
+            animation: pulseGlow 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 0 #00aaff; }
+            50% { text-shadow: 0 0 15px #00aaff; }
+            100% { text-shadow: 0 0 0 #00aaff; }
+        }
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #E0F2FE, #7DD3FC, #38BDF8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 16px 0 8px;
+            letter-spacing: 2px;
+        }
+        .sub {
+            text-align: center;
+            animation: rainbow 1.5s infinite linear;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            background: #11182780;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 40px;
+            margin-bottom: 28px;
+        }
+        .input-group {
+            background: #0f172a;
+            border-radius: 100px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            padding: 6px 6px 6px 24px;
+            border: 1px solid #2d3a5e;
+            transition: none;
+        }
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 14px 0;
+            font-size: 1rem;
+            color: white;
+            outline: none;
+        }
+        button {
+            background: linear-gradient(95deg, #1e6bdf, #0f3f8a);
+            border: none;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.08s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 4px 12px rgba(37,99,235,0.5);
+        }
+        button:active { transform: scale(0.96); }
+        .error {
+            background: #2d1a1acc;
+            backdrop-filter: blur(4px);
+            color: #f97316;
+            padding: 12px;
+            border-radius: 60px;
+            text-align: center;
+            font-size: 0.75rem;
+            margin-top: 16px;
+            display: none;
+            border: 1px solid #f97316;
+        }
+        .loader {
+            width: 46px;
+            height: 46px;
+            border: 3px solid #1e293b;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            margin: 30px auto;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .result {
+            margin-top: 28px;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            pointer-events: none;
+        }
+        .result.show {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        .platform-card {
+            background: #1e293b;
+            border-radius: 32px;
+            overflow: hidden;
+            border: 1px solid #38bdf8;
+        }
+        .platform-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+            background: #0f172a;
+        }
+        .platform-header .emoji { font-size: 32px; }
+        .platform-header .name {
+            font-size: 1.3rem;
+            animation: rainbow 1.5s infinite linear;
+            font-weight: bold;
+        }
+        .platform-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            background: #0a0f1c;
+            transition: max-height 1s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: max-height;
+        }
+        .platform-content.show {
+            max-height: 600px;
+            padding: 20px;
+        }
+        .config-wrapper {
+            margin-bottom: 16px;
+            border: 1px solid #2d3a5e;
+            border-radius: 20px;
+            background: #0a0f1c;
+            overflow: hidden;
+        }
+        .config-text {
+            padding: 14px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #b9f9f5;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 80px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(5px);
+            transition: opacity 0.25s ease, transform 0.3s ease;
+        }
+        .config-text.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .copy-btn {
+            background: linear-gradient(95deg, #10b981, #047857);
+            width: 100%;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.06s linear;
+        }
+        .copy-btn:active { transform: scale(0.97); }
+        .footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 32px;
+            color: #6c7a91;
+        }
+        @keyframes rainbow {
+            0% { color: red; text-shadow: 0 0 2px red; }
+            14% { color: orange; text-shadow: 0 0 2px orange; }
+            28% { color: yellow; text-shadow: 0 0 2px yellow; }
+            42% { color: green; text-shadow: 0 0 2px green; }
+            57% { color: cyan; text-shadow: 0 0 2px cyan; }
+            71% { color: blue; text-shadow: 0 0 2px blue; }
+            85% { color: violet; text-shadow: 0 0 2px violet; }
+            100% { color: red; text-shadow: 0 0 2px red; }
+        }
+        .device-message {
+            text-align: center;
+            padding: 24px;
+            color: #f97316;
+            background: #1e293b;
+            border-radius: 32px;
+            border: 1px solid #f97316;
+            font-weight: bold;
+        }
+        @media (max-width: 520px) {
+            .card { padding: 32px 18px 40px; }
+            h2 { font-size: 1.8rem; }
+            .platform-header .name { font-size: 1.1rem; }
+            .config-text { max-height: 70px; }
+            .sub { font-size: 0.7rem; }
+            .platform-content.show { max-height: 550px; }
+        }
+    </style>
+</head>
+<body>
+<div class="glow-bg"></div>
+<div class="effect-zone" id="effectZone"></div>
+<div class="flash" id="flashOverlay"></div>
+
+<div class="card">
+    <div class="lock-icon">🔐</div>
+    <h2>4G VÔ HẠN DATA</h2>
+    <div style="text-align: center;"><span class="sub">NHẬP MẬT KHẨU ĐỂ XEM CONFIG</span></div>
+
+    <div class="input-group">
+        <input type="password" id="passInput" placeholder="mật khẩu">
+        <button id="unlockBtn">Mở khóa</button>
+    </div>
+    <div id="errorMsg" class="error">❌ Sai mật khẩu, thử lại.</div>
+    <div id="spinner" class="loader"></div>
+
+    <div id="resultPanel" class="result"></div>
+    <div class="footer">🔒 Bảo vệ bằng mật khẩu</div>
+</div>
+
+<script>
+    const PASSWORD = "4glau";
+    const CONFIG_DATA = `vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encryption=none&host=t.tv360.vn&headerType=http&fp=chrome&type=tcp#%F0%9F%87%BB%F0%9F%87%B3Sever%20Nh%C3%A0%20L%C3%A0m%20Wifi
+trojan://a54ff16b-4358-4434-924b-58bc8e71821f@14.225.164.112:443?security=tls&insecure=1&headerType=none&type=tcp&allowInsecure=1&sni=t.tv360.vn#%F0%9F%87%BB%F0%9F%87%B3Sever%20M%E1%BA%A1nh%20Nh%E1%BA%A5t
+vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=none&encryption=none&host=t.tv360.vn&headerType=http&fp=chrome&type=tcp#%F0%9F%87%A7%F0%9F%87%B9%F0%9F%92%A0GAMING%F0%9F%92%A5
+vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=none&encryption=none&host=t.tv360.vn&headerType=http&type=tcp#%F0%9F%87%A7%F0%9F%87%B9SEVER%20GAME%F0%9F%8E%B4%F0%9F%8E%AE
+vless://1136d045-0ae4-4690-b97b-5a0f02dd6799@171.244.60.167:80?security=&encryption=none&host=t.tv360.vn&headerType=http&type=tcp#%F0%9F%87%BB%F0%9F%87%B3Sever%20Nh%C3%A0%20L%C3%A0m%20Wifi`;
+
+    const passInput = document.getElementById('passInput');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const spinner = document.getElementById('spinner');
+    const resultPanel = document.getElementById('resultPanel');
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const isAndroid = /Android/.test(navigator.userAgent);
+    const isValidMobile = isAndroid || isIOS;
+
+    function flashScreen() {
+        let flash = document.getElementById('flashOverlay');
+        flash.classList.add('active');
+        setTimeout(() => flash.classList.remove('active'), 150);
+    }
+
+    function createBird() {
+        const bird = document.createElement('div');
+        bird.className = 'bird';
+        bird.innerHTML = '🕊️';
+        bird.style.left = Math.random() * (window.innerWidth - 60) + 20 + 'px';
+        bird.style.top = Math.random() * (window.innerHeight - 100) + 30 + 'px';
+        const tx = (Math.random() - 0.5) * 280;
+        const ty = -Math.random() * 200 - 40;
+        bird.style.setProperty('--tx', tx + 'px');
+        bird.style.setProperty('--ty', ty + 'px');
+        document.body.appendChild(bird);
+        setTimeout(() => bird.remove(), 1500);
+    }
+
+    function buildContent(platform, name, emoji) {
+        return `
+            <div class="platform-card">
+                <div class="platform-header">
+                    <span class="emoji">${emoji}</span>
+                    <span class="name">${name}</span>
+                </div>
+                <div class="platform-content" id="platContent">
+                    <div class="config-wrapper">
+                        <div class="config-text" id="confText">${CONFIG_DATA}</div>
+                    </div>
+                    <button class="copy-btn">📋 Sao chép nội dung</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function attachEvents() {
+        const contentDiv = document.getElementById('platContent');
+        const txtDiv = document.getElementById('confText');
+        const copyBtn = document.querySelector('.copy-btn');
+
+        setTimeout(() => {
+            contentDiv.classList.add('show');
+            setTimeout(() => txtDiv.classList.add('revealed'), 80);
+        }, 30);
+
+        copyBtn.addEventListener('click', async () => {
+            const txt = txtDiv.innerText;
+            if (!txt) return;
+            try {
+                await navigator.clipboard.writeText(txt);
+                flashScreen();
+                for (let i = 0; i < 36; i++) setTimeout(() => createBird(), i * 30);
+                copyBtn.innerText = '✅ Đã copy!';
+                setTimeout(() => copyBtn.innerText = '📋 Sao chép nội dung', 1200);
+            } catch {
+                let ta = document.createElement('textarea');
+                ta.value = txt;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                flashScreen();
+                for (let i = 0; i < 36; i++) setTimeout(() => createBird(), i * 30);
+                copyBtn.innerText = '✅ Đã copy!';
+                setTimeout(() => copyBtn.innerText = '📋 Sao chép nội dung', 1200);
+            }
+        });
+    }
+
+    function unlock() {
+        if (passInput.value.trim() !== PASSWORD) {
+            errorMsg.style.display = 'block';
+            resultPanel.classList.remove('show');
+            spinner.style.display = 'none';
+            passInput.value = '';
+            return;
+        }
+        errorMsg.style.display = 'none';
+        spinner.style.display = 'block';
+        resultPanel.classList.remove('show');
+
+        setTimeout(() => {
+            spinner.style.display = 'none';
+            resultPanel.innerHTML = '';
+            if (!isValidMobile) {
+                resultPanel.innerHTML = '<div class="device-message">⚠️ Vui lòng dùng Android hoặc iOS</div>';
+                resultPanel.classList.add('show');
+                return;
+            }
+            if (isAndroid) resultPanel.innerHTML = buildContent('android', 'Android', '🤖');
+            else resultPanel.innerHTML = buildContent('ios', 'iOS', '📱');
+            attachEvents();
+            resultPanel.classList.add('show');
+        }, 800);
+    }
+
+    unlockBtn.addEventListener('click', unlock);
+    passInput.addEventListener('keypress', e => { if (e.key === 'Enter') unlock(); });
+
+    function createFalling(p, t) {
+        let d = document.createElement('div');
+        d.className = t === 'snow' ? 'snowflake' : 'spark';
+        let sz = Math.random() * (t === 'snow' ? 12 : 8) + (t === 'snow' ? 6 : 5);
+        d.style.width = sz + 'px';
+        d.style.height = sz + 'px';
+        if (t === 'snow') {
+            d.style.background = `rgba(255,255,255,${Math.random()*0.6+0.4})`;
+        } else {
+            let c = ['#ffaa33','#ff55dd','#55ffaa','#ff6666','#66ffcc'][Math.floor(Math.random()*5)];
+            d.style.background = `radial-gradient(circle, ${c}, #ffaa33)`;
+        }
+        d.style.left = Math.random()*100+'%';
+        d.style.animationDuration = Math.random()*5+3+'s';
+        d.style.animationDelay = Math.random()*2+'s';
+        p.appendChild(d);
+        setTimeout(() => d.remove(), 6000);
+    }
+
+    setInterval(() => {
+        let z = document.getElementById('effectZone');
+        if (z) { createFalling(z, 'snow'); createFalling(z, 'spark'); }
+    }, 140);
+</script>
+</body>
+</html>
